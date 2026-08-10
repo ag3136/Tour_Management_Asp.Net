@@ -6,6 +6,8 @@ using Tour_Management.Domain.Interfaces;
 using Tour_Management.Infrastructure.Data;
 using Tour_Management.Infrastructure.Repositories;
 
+AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Host.UseSerilog((context, services, configuration) => configuration
@@ -23,15 +25,17 @@ builder.Services.AddRazorPages(options =>
     options.Conventions.AuthorizePage("/Bookings/MyBookings");
 });
 
-var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? "Data Source=tour-management.db";
-if (builder.Environment.IsDevelopment() && connectionString.EndsWith(".db", StringComparison.OrdinalIgnoreCase))
-{
-    builder.Services.AddDbContext<TourManagementDbContext>(options => options.UseInMemoryDatabase("TourManagementDevelopment"));
-}
-else
-{
-    builder.Services.AddDbContext<TourManagementDbContext>(options => options.UseSqlServer(connectionString, sql => sql.EnableRetryOnFailure()));
-}
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+    ?? "Host=localhost;Port=5432;Database=tour_management;Username=postgres;Password=postgres;Pooling=true;Minimum Pool Size=0;Maximum Pool Size=100;Connection Idle Lifetime=300;Timeout=15;Command Timeout=30";
+
+builder.Services.AddDbContext<TourManagementDbContext>(options => options
+    .UseNpgsql(connectionString, npgsql =>
+    {
+        npgsql.MigrationsHistoryTable("__ef_migrations_history", "public");
+        npgsql.EnableRetryOnFailure(maxRetryCount: 5, maxRetryDelay: TimeSpan.FromSeconds(10), errorCodesToAdd: null);
+        npgsql.CommandTimeout(30);
+    })
+    .UseSnakeCaseNamingConvention());
 
 builder.Services.AddIdentity<IdentityUser, IdentityRole>(options =>
 {
@@ -94,7 +98,7 @@ app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapRazorPages();
-app.MapGet("/health", () => Results.Ok(new { status = "Healthy", application = "Tour Management", targetFramework = ".NET 8" }));
+app.MapGet("/health", () => Results.Ok(new { status = "Healthy", application = "Tour Management", targetFramework = ".NET 8", databaseProvider = "PostgreSQL" }));
 app.Run();
 
 public partial class Program { }

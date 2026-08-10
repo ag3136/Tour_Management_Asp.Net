@@ -57,7 +57,7 @@ public sealed class BookingRepository : IBookingRepository
     {
         var term = searchTerm.Trim();
         return await _context.Bookings.AsNoTracking()
-            .Where(b => b.IsActive && (b.TourName.Contains(term) || b.Place.Contains(term) || b.Email.Contains(term) || b.FirstName.Contains(term)))
+            .Where(b => b.IsActive && (EF.Functions.ILike(b.TourName, $"%{term}%") || EF.Functions.ILike(b.Place, $"%{term}%") || EF.Functions.ILike(b.Email, $"%{term}%") || EF.Functions.ILike(b.FirstName, $"%{term}%")))
             .OrderByDescending(b => b.BookingDate)
             .ToListAsync(cancellationToken);
     }

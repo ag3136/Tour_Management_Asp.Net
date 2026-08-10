@@ -62,7 +62,7 @@ public sealed class TourRepository : ITourRepository
     {
         var term = searchTerm.Trim();
         return await _context.Tours.AsNoTracking()
-            .Where(t => t.IsActive && (t.Name.Contains(term) || t.Place.Contains(term) || t.Locations.Contains(term)))
+            .Where(t => t.IsActive && (EF.Functions.ILike(t.Name, $"%{term}%") || EF.Functions.ILike(t.Place, $"%{term}%") || EF.Functions.ILike(t.Locations, $"%{term}%")))
             .OrderBy(t => t.Name)
             .ToListAsync(cancellationToken);
     }

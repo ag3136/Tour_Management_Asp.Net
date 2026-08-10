@@ -58,7 +58,7 @@ public sealed class CustomerRepository : ICustomerRepository
     {
         var term = searchTerm.Trim();
         return await _context.Customers.AsNoTracking()
-            .Where(c => c.IsActive && (c.Email.Contains(term) || c.FirstName.Contains(term) || c.LastName.Contains(term)))
+            .Where(c => c.IsActive && (EF.Functions.ILike(c.Email, $"%{term}%") || EF.Functions.ILike(c.FirstName, $"%{term}%") || EF.Functions.ILike(c.LastName, $"%{term}%")))
             .OrderBy(c => c.Email)
             .ToListAsync(cancellationToken);
     }
