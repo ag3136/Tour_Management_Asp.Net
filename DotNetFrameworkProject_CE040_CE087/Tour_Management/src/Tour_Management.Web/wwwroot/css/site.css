@@ -1,0 +1,6 @@
+html { font-size: 14px; }
+@media (min-width: 768px) { html { font-size: 16px; } }
+body { margin-bottom: 60px; background-color: #f8fafc; }
+.hero { background: linear-gradient(135deg, #e0f2fe, #ffffff); }
+.card { box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.05); }
+.validation-summary-errors, .field-validation-error { color: #dc3545; }

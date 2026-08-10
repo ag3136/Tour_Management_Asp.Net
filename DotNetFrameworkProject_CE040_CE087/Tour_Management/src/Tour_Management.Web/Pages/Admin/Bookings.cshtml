@@ -1,0 +1,15 @@
+@page
+@model Tour_Management.Web.Pages.Admin.BookingsModel
+@{
+    ViewData["Title"] = "All Bookings";
+}
+<h1>All Bookings</h1>
+<table class="table table-striped">
+<thead><tr><th>Tour</th><th>Place</th><th>Email</th><th>Name</th><th>Date</th></tr></thead>
+<tbody>
+@foreach (var booking in Model.Bookings)
+{
+    <tr><td>@booking.TourName</td><td>@booking.Place</td><td>@booking.Email</td><td>@booking.FirstName</td><td>@booking.BookingDate.ToLocalTime().ToString("g")</td></tr>
+}
+</tbody>
+</table>

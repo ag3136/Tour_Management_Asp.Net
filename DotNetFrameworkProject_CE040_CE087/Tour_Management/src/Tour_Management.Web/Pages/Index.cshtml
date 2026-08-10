@@ -1,0 +1,27 @@
+@page
+@model Tour_Management.Web.Pages.IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+<section class="hero p-5 mb-4 bg-light rounded-3">
+    <div class="container-fluid py-5">
+        <h1 class="display-5 fw-bold">Discover your next tour</h1>
+        <p class="col-md-8 fs-4">Browse curated travel packages and book securely using the modern .NET 8 Tour Management application.</p>
+        <a class="btn btn-primary btn-lg" asp-page="/Tours/Index">View Tours</a>
+    </div>
+</section>
+<div class="row">
+@foreach (var tour in Model.FeaturedTours)
+{
+    <div class="col-md-4 mb-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">@tour.Name</h5>
+                <p class="card-text">@tour.Place - @tour.Days days</p>
+                <p class="fw-bold">@tour.Price.ToString("C")</p>
+                <a class="btn btn-outline-primary" asp-page="/Tours/Details" asp-route-id="@tour.Id">Details</a>
+            </div>
+        </div>
+    </div>
+}
+</div>

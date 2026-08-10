@@ -1,0 +1,14 @@
+@page
+@model Tour_Management.Web.Pages.Account.RegisterModel
+@{
+    ViewData["Title"] = "Register";
+}
+<h1>Register</h1>
+<form method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3"><label asp-for="Input.Email" class="form-label"></label><input asp-for="Input.Email" class="form-control" /></div>
+    <div class="mb-3"><label asp-for="Input.FirstName" class="form-label"></label><input asp-for="Input.FirstName" class="form-control" /></div>
+    <div class="mb-3"><label asp-for="Input.LastName" class="form-label"></label><input asp-for="Input.LastName" class="form-control" /></div>
+    <div class="mb-3"><label asp-for="Input.Password" class="form-label"></label><input asp-for="Input.Password" class="form-control" type="password" /></div>
+    <button class="btn btn-primary" type="submit">Register</button>
+</form>

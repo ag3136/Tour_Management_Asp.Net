@@ -1,0 +1,23 @@
+@page
+@model Tour_Management.Web.Pages.Admin.Tours.IndexModel
+@{
+    ViewData["Title"] = "Manage Tours";
+}
+<h1>Manage Tours</h1>
+<p><a class="btn btn-primary" asp-page="Create">Create Tour</a></p>
+<table class="table table-striped">
+    <thead><tr><th>Name</th><th>Place</th><th>Days</th><th>Price</th><th></th></tr></thead>
+    <tbody>
+@foreach (var tour in Model.Tours)
+{
+    <tr>
+        <td>@tour.Name</td><td>@tour.Place</td><td>@tour.Days</td><td>@tour.Price.ToString("C")</td>
+        <td class="text-end">
+            <a asp-page="Details" asp-route-id="@tour.Id">Details</a> |
+            <a asp-page="Edit" asp-route-id="@tour.Id">Edit</a> |
+            <a asp-page="Delete" asp-route-id="@tour.Id">Delete</a>
+        </td>
+    </tr>
+}
+    </tbody>
+</table>

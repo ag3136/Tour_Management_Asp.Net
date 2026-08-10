@@ -1,0 +1,15 @@
+@page
+@model Tour_Management.Web.Pages.Bookings.CreateModel
+@{
+    ViewData["Title"] = "Book Tour";
+}
+<h1>Book Tour</h1>
+@if (Model.SelectedTour is not null) { <p class="lead">@Model.SelectedTour.Name - @Model.SelectedTour.Place</p> }
+<form method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="Input.TourId" />
+    <div class="mb-3"><label asp-for="Input.Email" class="form-label"></label><input asp-for="Input.Email" class="form-control" /><span asp-validation-for="Input.Email" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Input.FirstName" class="form-label"></label><input asp-for="Input.FirstName" class="form-control" /><span asp-validation-for="Input.FirstName" class="text-danger"></span></div>
+    <button type="submit" class="btn btn-success">Confirm Booking</button>
+    <a class="btn btn-secondary" asp-page="/Tours/Index">Cancel</a>
+</form>

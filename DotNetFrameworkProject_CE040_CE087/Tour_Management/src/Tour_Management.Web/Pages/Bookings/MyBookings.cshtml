@@ -1,0 +1,19 @@
+@page
+@model Tour_Management.Web.Pages.Bookings.MyBookingsModel
+@{
+    ViewData["Title"] = "My Bookings";
+}
+<h1>My Bookings</h1>
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-10"><input asp-for="Email" class="form-control" placeholder="Email address" /></div>
+    <div class="col-md-2"><button class="btn btn-primary w-100">Load</button></div>
+</form>
+<table class="table table-striped">
+<thead><tr><th>Tour</th><th>Place</th><th>Name</th><th>Date</th></tr></thead>
+<tbody>
+@foreach (var booking in Model.Bookings)
+{
+    <tr><td>@booking.TourName</td><td>@booking.Place</td><td>@booking.FirstName</td><td>@booking.BookingDate.ToLocalTime().ToString("g")</td></tr>
+}
+</tbody>
+</table>

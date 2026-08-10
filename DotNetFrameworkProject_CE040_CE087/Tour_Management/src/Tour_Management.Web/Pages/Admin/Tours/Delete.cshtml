@@ -1,0 +1,14 @@
+@page "{id:int}"
+@model Tour_Management.Web.Pages.Admin.Tours.DeleteModel
+@{
+    ViewData["Title"] = "Delete Tour";
+}
+<h1>Delete Tour</h1>
+@if (Model.Tour is null) { <div class="alert alert-warning">Tour not found.</div> }
+else {
+<div class="alert alert-danger">Are you sure you want to delete @Model.Tour.Name?</div>
+<form method="post">
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a class="btn btn-secondary" asp-page="Index">Cancel</a>
+</form>
+}
