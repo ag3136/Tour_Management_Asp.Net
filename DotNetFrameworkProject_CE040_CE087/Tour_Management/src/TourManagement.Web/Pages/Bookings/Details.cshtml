@@ -1,0 +1,4 @@
+@page "{id:int}"
+@model TourManagement.Web.Pages.Bookings.DetailsModel
+@{ ViewData["Title"] = "Booking Details"; }
+<h1>Booking Details</h1><p>@Model.Booking?.TourName - @Model.Booking?.Email</p><a class="btn btn-secondary" asp-page="Index">Back</a>

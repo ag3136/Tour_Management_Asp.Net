@@ -1,0 +1,4 @@
+@page "{id:int}"
+@model TourManagement.Web.Pages.Bookings.DeleteModel
+@{ ViewData["Title"] = "Delete Booking"; }
+<h1>Delete Booking</h1><p>Delete @Model.Booking?.TourName booking?</p><form method="post"><button class="btn btn-danger">Delete</button> <a class="btn btn-secondary" asp-page="Index">Cancel</a></form>

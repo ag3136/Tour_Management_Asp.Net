@@ -1,0 +1,4 @@
+@page
+@model TourManagement.Web.Pages.Customers.CreateModel
+@{ ViewData["Title"] = "Create Customer"; }
+<h1>Create Customer</h1><form method="post"><partial name="_CustomerForm" model="Model.Input" /><button class="btn btn-primary" type="submit">Save</button> <a class="btn btn-secondary" asp-page="Index">Cancel</a></form>
