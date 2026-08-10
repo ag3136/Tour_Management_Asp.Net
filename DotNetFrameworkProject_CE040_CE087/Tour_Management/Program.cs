@@ -8,15 +8,18 @@ using Tour_Management.Infrastructure.Repositories;
 
 AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
 
-var builder = WebApplication.CreateBuilder(args);
+var builder = WebApplication.CreateBuilder(new WebApplicationOptions
+{
+    Args = args,
+    ContentRootPath = Directory.GetCurrentDirectory(),
+    WebRootPath = "src/Tour_Management.Web/wwwroot"
+});
 
 builder.Host.UseSerilog((context, services, configuration) => configuration
     .ReadFrom.Configuration(context.Configuration)
     .ReadFrom.Services(services)
     .Enrich.FromLogContext()
     .WriteTo.Console());
-
-builder.WebHost.UseWebRoot("src/Tour_Management.Web/wwwroot");
 
 builder.Services.AddRazorPages(options =>
 {
@@ -95,10 +98,11 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();
+app.MapGet("/health", () => Results.Text("Healthy", "text/plain"))
+    .AllowAnonymous();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapRazorPages();
-app.MapGet("/health", () => Results.Ok(new { status = "Healthy", application = "Tour Management", targetFramework = ".NET 8", databaseProvider = "PostgreSQL" }));
 app.Run();
 
 public partial class Program { }

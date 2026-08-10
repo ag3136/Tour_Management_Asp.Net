@@ -5,6 +5,7 @@ using Tour_Management.Application.DTOs;
 using Tour_Management.Application.Services;
 using Tour_Management.Domain.Entities;
 using Tour_Management.Domain.Interfaces;
+using Xunit;
 
 namespace Tour_Management.UnitTests;
 
