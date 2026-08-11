@@ -1,0 +1,37 @@
+using TourManagement.Domain.DTOs;
+public class IndexModel : PageModel
+{
+    private readonly ITourService _tourService;
+    private readonly ILogger<IndexModel> _logger;
+
+    public IndexModel(ITourService tourService, ILogger<IndexModel> logger)
+    {
+        _tourService = tourService;
+        _logger = logger;
+    }
+
+    public IEnumerable<TourDto> Tours { get; set; } = new List<TourDto>();
+    
+    [BindProperty(SupportsGet = true)]
+    public string? SearchString { get; set; }
+
+    public async Task OnGetAsync()
+    {
+        try
+        {
+            if (!string.IsNullOrWhiteSpace(SearchString))
+            {
+                Tours = await _tourService.SearchAsync(SearchString);
+            }
+            else
+            {
+                Tours = await _tourService.GetAllAsync();
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Error loading tours");
+            Tours = new List<TourDto>();
+        }
+    }
+}

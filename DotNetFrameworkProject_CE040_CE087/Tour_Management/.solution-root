@@ -1,0 +1,6 @@
+# Solution Root Marker
+# This file marks the root directory of the TourManagement solution
+# Build systems should use this to locate TourManagement.sln
+
+SOLUTION_FILE=TourManagement.sln
+SOLUTION_ROOT=.

@@ -1,0 +1,71 @@
+{
+  "solution": {
+    "name": "TourManagement",
+    "file": "TourManagement.sln",
+    "root": ".",
+    "framework": "net8.0"
+  },
+  "build": {
+    "command": "dotnet build TourManagement.sln",
+    "workingDirectory": ".",
+    "requiresSolutionRoot": true
+  },
+  "projects": [
+    {
+      "name": "TourManagement.Domain",
+      "path": "src/TourManagement.Domain/TourManagement.Domain.csproj",
+      "type": "library"
+    },
+    {
+      "name": "TourManagement.Application",
+      "path": "src/TourManagement.Application/TourManagement.Application.csproj",
+      "type": "library",
+      "dependencies": ["TourManagement.Domain"]
+    },
+    {
+      "name": "TourManagement.Infrastructure",
+      "path": "src/TourManagement.Infrastructure/TourManagement.Infrastructure.csproj",
+      "type": "library",
+      "dependencies": ["TourManagement.Domain", "TourManagement.Application"]
+    },
+    {
+      "name": "TourManagement.Web",
+      "path": "src/TourManagement.Web/TourManagement.Web.csproj",
+      "type": "web",
+      "dependencies": ["TourManagement.Application", "TourManagement.Infrastructure"]
+    },
+    {
+      "name": "TourManagement.UnitTests",
+      "path": "tests/TourManagement.UnitTests/TourManagement.UnitTests.csproj",
+      "type": "test",
+      "dependencies": ["TourManagement.Application", "TourManagement.Infrastructure"]
+    },
+    {
+      "name": "TourManagement.IntegrationTests",
+      "path": "tests/TourManagement.IntegrationTests/TourManagement.IntegrationTests.csproj",
+      "type": "test",
+      "dependencies": ["TourManagement.Web", "TourManagement.Infrastructure"]
+    }
+  ],
+  "scripts": {
+    "build": "./build.sh",
+    "build-windows": "build.bat",
+    "verify": "./verify.sh",
+    "verify-windows": "verify.bat",
+    "test": "dotnet test TourManagement.sln",
+    "run": "dotnet run --project src/TourManagement.Web/TourManagement.Web.csproj"
+  },
+  "errors": {
+    "MSB1003": {
+      "description": "Specify a project or solution file. The current working directory does not contain a project or solution file.",
+      "cause": "Build command executed from wrong directory (not solution root)",
+      "solution": "Run build from solution root or use build scripts (build.sh/build.bat)"
+    }
+  },
+  "notes": [
+    "Always build from solution root directory",
+    "Use build.sh or build.bat scripts to ensure correct context",
+    "Do not run 'dotnet build' from project subdirectories",
+    "Project dependencies must be built in correct order"
+  ]
+}

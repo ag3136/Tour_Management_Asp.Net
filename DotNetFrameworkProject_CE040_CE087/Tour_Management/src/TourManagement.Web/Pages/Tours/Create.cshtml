@@ -1,0 +1,67 @@
+@page
+@model TourManagement.Web.Pages.Tours.CreateModel
+@{
+    ViewData["Title"] = "Create Tour";
+}
+
+<h1>Create Tour</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            
+            <div class="form-group mb-3">
+                <label asp-for="Input.TourName" class="control-label"></label>
+                <input asp-for="Input.TourName" class="form-control" />
+                <span asp-validation-for="Input.TourName" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group mb-3">
+                <label asp-for="Input.Place" class="control-label"></label>
+                <input asp-for="Input.Place" class="form-control" />
+                <span asp-validation-for="Input.Place" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group mb-3">
+                <label asp-for="Input.Days" class="control-label"></label>
+                <input asp-for="Input.Days" class="form-control" />
+                <span asp-validation-for="Input.Days" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group mb-3">
+                <label asp-for="Input.Price" class="control-label"></label>
+                <input asp-for="Input.Price" class="form-control" />
+                <span asp-validation-for="Input.Price" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group mb-3">
+                <label asp-for="Input.Locations" class="control-label"></label>
+                <input asp-for="Input.Locations" class="form-control" />
+                <span asp-validation-for="Input.Locations" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group mb-3">
+                <label asp-for="Input.TourInfo" class="control-label"></label>
+                <textarea asp-for="Input.TourInfo" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="Input.TourInfo" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group mb-3">
+                <label asp-for="Input.PictureFile" class="control-label"></label>
+                <input asp-for="Input.PictureFile" class="form-control" type="file" />
+                <span asp-validation-for="Input.PictureFile" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+                <a asp-page="Index" class="btn btn-secondary">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

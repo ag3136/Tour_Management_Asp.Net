@@ -1,0 +1,22 @@
+<Project>
+  <!-- 
+    This file helps MSBuild locate the solution root and ensures proper build context.
+    It is automatically imported by all projects in subdirectories.
+  -->
+  
+  <PropertyGroup>
+    <!-- Define the solution root directory -->
+    <SolutionDir Condition="'$(SolutionDir)' == ''">$(MSBuildThisFileDirectory)</SolutionDir>
+    
+    <!-- Ensure proper output paths -->
+    <BaseOutputPath Condition="'$(BaseOutputPath)' == ''">$(SolutionDir)bin\$(MSBuildProjectName)\</BaseOutputPath>
+    <BaseIntermediateOutputPath Condition="'$(BaseIntermediateOutputPath)' == ''">$(SolutionDir)obj\$(MSBuildProjectName)\</BaseIntermediateOutputPath>
+  </PropertyGroup>
+
+  <!-- Display build information -->
+  <Target Name="DisplayBuildInfo" BeforeTargets="BeforeBuild">
+    <Message Text="Building project: $(MSBuildProjectName)" Importance="high" />
+    <Message Text="Solution directory: $(SolutionDir)" Importance="high" />
+  </Target>
+
+</Project>
