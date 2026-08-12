@@ -1,4 +1,9 @@
 using TourManagement.Domain.DTOs;
+
+namespace TourManagement.Domain.Interfaces.Services;
+
+/// <summary>
+/// Service interface for managing user information
 /// </summary>
 public interface IUserInfoService
 {

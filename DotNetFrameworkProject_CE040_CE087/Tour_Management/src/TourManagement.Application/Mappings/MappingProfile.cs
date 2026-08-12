@@ -1,4 +1,10 @@
+using AutoMapper;
 using TourManagement.Domain.DTOs;
+using TourManagement.Domain.Entities;
+
+namespace TourManagement.Application.Mappings;
+
+/// <summary>
 /// AutoMapper profile for mapping between entities and DTOs
 /// </summary>
 public class MappingProfile : Profile

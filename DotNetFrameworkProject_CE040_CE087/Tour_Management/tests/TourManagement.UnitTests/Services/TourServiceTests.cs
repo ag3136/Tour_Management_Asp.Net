@@ -1,7 +1,13 @@
 using AutoMapper;
 using FluentAssertions;
 using Microsoft.Extensions.Logging;
+using Moq;
+using Xunit;
+using TourManagement.Application.Services;
+using TourManagement.Domain.Entities;
+using TourManagement.Domain.Interfaces.Repositories;
 using TourManagement.Domain.DTOs;
+
 namespace TourManagement.UnitTests.Services;
 
 public class TourServiceTests

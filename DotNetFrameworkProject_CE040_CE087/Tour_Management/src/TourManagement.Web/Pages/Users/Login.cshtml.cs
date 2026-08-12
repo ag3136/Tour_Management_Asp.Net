@@ -1,4 +1,11 @@
+using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
 using TourManagement.Domain.DTOs;
+using TourManagement.Domain.Interfaces.Services;
+
+namespace TourManagement.Web.Pages.Users;
+
 public class LoginModel : PageModel
 {
     private readonly IUserInfoService _userInfoService;

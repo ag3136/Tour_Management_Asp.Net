@@ -1,9 +1,14 @@
-
 using AutoMapper;
 using Microsoft.Extensions.Logging;
 using TourManagement.Domain.Entities;
+using TourManagement.Domain.DTOs;
 using TourManagement.Domain.Interfaces.Repositories;
 using TourManagement.Domain.Interfaces.Services;
+
+namespace TourManagement.Application.Services;
+
+/// <summary>
+/// Service for managing bookings
 /// </summary>
 public class BookingService : IBookingService
 {
