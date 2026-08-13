@@ -1,0 +1,55 @@
+@model IEnumerable<TourManagement.Domain.Entities.Tour>
+
+@{
+    ViewData["Title"] = "Tours";
+}
+
+<div class="container mt-4">
+    <div class="row mb-3">
+        <div class="col">
+            <h2>Available Tours</h2>
+        </div>
+        <div class="col text-end">
+            <a asp-action="Create" class="btn btn-primary">Add New Tour</a>
+        </div>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+
+    <div class="row">
+        @foreach (var tour in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    @if (!string.IsNullOrEmpty(tour.PictureFileName))
+                    {
+                        <img src="~/uploads/tour_pics/@tour.PictureFileName" class="card-img-top" alt="@tour.TourName" style="height: 200px; object-fit: cover;">
+                    }
+                    else
+                    {
+                        <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center" style="height: 200px;">
+                            <span class="text-white">No Image</span>
+                        </div>
+                    }
+                    <div class="card-body">
+                        <h5 class="card-title">@tour.TourName</h5>
+                        <p class="card-text">
+                            <strong>Place:</strong> @tour.Place<br />
+                            <strong>Days:</strong> @tour.Days<br />
+                            <strong>Price:</strong> $@tour.Price.ToString("N2")
+                        </p>
+                        <p class="card-text">@tour.TourInfo</p>
+                        <div class="btn-group" role="group">
+                            <a asp-action="Details" asp-route-id="@tour.Id" class="btn btn-sm btn-info">Details</a>
+                            <a asp-action="Edit" asp-route-id="@tour.Id" class="btn btn-sm btn-warning">Edit</a>
+                            <a asp-action="Delete" asp-route-id="@tour.Id" class="btn btn-sm btn-danger">Delete</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

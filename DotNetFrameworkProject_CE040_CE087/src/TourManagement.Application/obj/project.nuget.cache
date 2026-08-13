@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "dgSpecHash": "8sW/KSXo30U=",
+  "success": true,
+  "projectFilePath": "/modernize-data/studio-data/TNT1001/APP106677/transformed-code/201/studio-workspace/Tour Upgrade/DotNetFrameworkProject_CE040_CE087/src/TourManagement.Application/TourManagement.Application.csproj",
+  "expectedPackageFiles": [
+    "/app/.nuget/packages/microsoft.extensions.dependencyinjection.abstractions/8.0.0/microsoft.extensions.dependencyinjection.abstractions.8.0.0.nupkg.sha512",
+    "/app/.nuget/packages/microsoft.extensions.logging.abstractions/8.0.0/microsoft.extensions.logging.abstractions.8.0.0.nupkg.sha512",
+    "/app/.nuget/packages/microsoft.netcore.app.ref/8.0.16/microsoft.netcore.app.ref.8.0.16.nupkg.sha512",
+    "/app/.nuget/packages/microsoft.aspnetcore.app.ref/8.0.16/microsoft.aspnetcore.app.ref.8.0.16.nupkg.sha512"
+  ],
+  "logs": []
+}
